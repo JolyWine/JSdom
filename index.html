@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Меню с выпадающими уровнями</title>
+    <style>
+        ul {
+            list-style: none;
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        li {
+            margin: 5px 0;
+            cursor: pointer;
+        }
+        .arrow {
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Меню сайта</h1>
+
+    <ul id="menu">
+        <li>
+            <span class="arrow">+</span><span class="text">Книги</span>
+            <ul class="hidden">
+                <li><span class="arrow">+</span><span class="text">Отечественные</span></li>
+                <li>
+                    <span class="arrow">+</span><span class="text">Зарубежные</span>
+                    <ul class="hidden">
+                        <li><span class="arrow">+</span><span class="text">Детективы</span></li>
+                        <li><span class="arrow">+</span><span class="text">Фантастика</span></li>
+                        <li><span class="arrow">+</span><span class="text">История</span></li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <span class="arrow">+</span><span class="text">DVD</span>
+            <ul class="hidden">
+                <li>
+                    <span class="arrow">+</span><span class="text">Отечественные</span>
+                    <ul class="hidden">
+                        <li><span class="arrow">+</span><span class="text">Детективы</span></li>
+                        <li><span class="arrow">+</span><span class="text">Фантастика</span></li>
+                        <li><span class="arrow">+</span><span class="text">История</span></li>
+                    </ul>
+                </li>
+                <li><span class="arrow">+</span><span class="text">Зарубежные</span></li>
+            </ul>
+        </li>
+    </ul>
+
+    <script>
+
+        window.onload = function() {
+            var menu = document.getElementById('menu');
+            var allLi = menu.getElementsByTagName('li');
+
+
+            for (var i = 0; i < allLi.length; i++) {
+
+                (function(li) {
+                    var submenu = li.querySelector('ul');
+                    var arrowSpan = li.querySelector('.arrow');
+                    var textSpan = li.querySelector('.text');
+
+                    li.onclick = function(event) {
+
+                        event.stopPropagation();
+
+                        if (submenu) {
+
+                            if (submenu.classList.contains('hidden')) {
+                                submenu.classList.remove('hidden');
+                                if (arrowSpan) arrowSpan.textContent = '-';
+                            } else {
+                                submenu.classList.add('hidden');
+                                if (arrowSpan) arrowSpan.textContent = '+';
+                            }
+                        } else {
+
+                            var name = textSpan ? textSpan.textContent : 'этот пункт';
+                            alert('Вы можете перейти по ссылке: ' + name);
+                        }
+                    };
+                })(allLi[i]);
+            }
+        };
+    </script>
+</body>
+</html>
